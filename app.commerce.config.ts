@@ -6,6 +6,8 @@ export default defineConfig({
     displayName: "Customer Welcome Notifier",
     description: "Notifies an external, merchant-configurable welcome service with the customer's email and creation timestamp whenever a new customer account is created in Commerce.",
     version: "1.2.0",
+    // Stage deploys apply the upgrade plan inside the reviewer-gated pipeline and wait for the result.
+    upgradeMode: "auto",
   },
   adminUi: {
     customer: {
