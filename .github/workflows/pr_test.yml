@@ -87,8 +87,7 @@ jobs:
         with:
           os: ubuntu-latest
           command: build
-      - name: Test
-        uses: adobe/aio-apps-action@6d7fdea67de9ef5ee3bf4c730aeaa5eaa7e2c533 # 4.1.0
-        with:
-          os: ubuntu-latest
-          command: test
+      # aio-apps-action's `test` command runs `jest ./test` (no tests here → vacuous pass); the CLI honours the
+      # app's test hooks and runs the node:test suite.
+      - name: aio app test
+        run: aio app test
