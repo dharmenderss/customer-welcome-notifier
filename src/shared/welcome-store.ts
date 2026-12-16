@@ -101,10 +101,52 @@ export async function ensureHistoryIndexes(history: HistoryCollection) {
 
 export type OpenDatabase = { history: HistoryCollection; close: () => Promise<void> };
 
-/** Opens Database Storage with the action's IMS credentials (requires `include-ims-credentials: true`). */
+function firstOf(value: unknown): string | undefined {
+  if (Array.isArray(value)) return typeof value[0] === "string" ? value[0] : undefined;
+  if (typeof value !== "string" || !value) return undefined;
+  if (value.startsWith("[")) {
+    try {
+      return firstOf(JSON.parse(value));
+    } catch {
+      return undefined;
+    }
+  }
+  return value;
+}
+
+function listOf(value: unknown): string[] | undefined {
+  if (Array.isArray(value)) return value.filter((v): v is string => typeof v === "string");
+  if (typeof value !== "string" || !value) return undefined;
+  if (value.startsWith("[")) {
+    try {
+      return listOf(JSON.parse(value));
+    } catch {
+      return undefined;
+    }
+  }
+  return value.split(",").map((s) => s.trim()).filter(Boolean);
+}
+
+/**
+ * Resolves S2S credentials: `__ims_oauth_s2s` (include-ims-credentials annotation) for app actions, or the
+ * `AIO_COMMERCE_AUTH_IMS_*` inputs for the generated installation action, whose annotations lib-app manages.
+ */
+export function imsTokenParams(params: Record<string, unknown>): Record<string, unknown> {
+  if (params.__ims_oauth_s2s) return params;
+  const clientSecret = firstOf(params.AIO_COMMERCE_AUTH_IMS_CLIENT_SECRETS);
+  if (typeof params.AIO_COMMERCE_AUTH_IMS_CLIENT_ID !== "string" || !clientSecret ||
+      typeof params.AIO_COMMERCE_AUTH_IMS_ORG_ID !== "string") return params;
+  return {
+    client_id: params.AIO_COMMERCE_AUTH_IMS_CLIENT_ID,
+    client_secret: clientSecret,
+    org_id: params.AIO_COMMERCE_AUTH_IMS_ORG_ID,
+    scopes: listOf(params.AIO_COMMERCE_AUTH_IMS_SCOPES) ?? [],
+  };
+}
+
+/** Opens Database Storage with the action's IMS S2S credentials. */
 export async function openDatabase(params: Record<string, unknown>): Promise<OpenDatabase> {
-  // Credentials arrive as `__ims_oauth_s2s` via the include-ims-credentials annotation.
-  const token = await generateAccessToken(params as unknown as Parameters<typeof generateAccessToken>[0]);
+  const token = await generateAccessToken(imsTokenParams(params) as unknown as Parameters<typeof generateAccessToken>[0]);
   const db = await libDb.init({ token: token.access_token, region: DB_REGION });
   const client = await db.connect();
   return {

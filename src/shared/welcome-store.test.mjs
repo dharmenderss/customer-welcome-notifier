@@ -26,3 +26,15 @@ test('duplicate-key detection and customer id validation', () => {
   assert.equal(parseCustomerId('56'), '56');
   for (const bad of [0, -1, 1.5, '056', '5a', '', null, { $gt: 0 }]) assert.equal(parseCustomerId(bad), null);
 });
+
+test('installation-step credentials are mapped from AIO_COMMERCE_AUTH_IMS_* inputs', async () => {
+  const { imsTokenParams } = await import('./welcome-store.ts');
+  const annotated = { __ims_oauth_s2s: { client_id: 'a' } };
+  assert.equal(imsTokenParams(annotated), annotated);
+  assert.deepEqual(imsTokenParams({
+    AIO_COMMERCE_AUTH_IMS_CLIENT_ID: 'id',
+    AIO_COMMERCE_AUTH_IMS_CLIENT_SECRETS: '["s1","s2"]',
+    AIO_COMMERCE_AUTH_IMS_ORG_ID: 'org@AdobeOrg',
+    AIO_COMMERCE_AUTH_IMS_SCOPES: 'openid, AdobeID',
+  }), { client_id: 'id', client_secret: 's1', org_id: 'org@AdobeOrg', scopes: ['openid', 'AdobeID'] });
+});

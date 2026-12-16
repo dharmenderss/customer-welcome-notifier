@@ -9,8 +9,10 @@
 - Region: **`amer`** — set once in `app.config.yaml` (`application.runtimeManifest.database.region`) and
   passed to every `libDb.init()` call (`src/shared/welcome-store.ts`).
 - Provisioning: `auto-provision: true` (provisioned by `aio app deploy`).
-- Credentials: every action that opens the database has `include-ims-credentials: true`
-  (notify handler, history action, generated installation action).
+- Credentials: the notify handler and history action open the database with `include-ims-credentials: true`.
+  The generated installation action's annotations are owned by `aio-commerce-lib-app` (regeneration strips
+  manual annotations, which the CI drift check would flag), so the setup step maps the installation action's
+  existing `AIO_COMMERCE_AUTH_IMS_*` inputs to S2S credentials instead (`imsTokenParams`).
 - Requires the **App Builder Data Services** API (and **I/O Management API** for activity logs) on the workspace.
 
 ### Collection `welcome_delivery_history`
