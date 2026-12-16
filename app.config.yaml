@@ -1,4 +1,6 @@
 application:
+  hooks:
+    test: npm test
   runtimeManifest:
     # Database Storage: region is fixed once; it must match DB_REGION in src/shared/welcome-store.ts.
     database:
