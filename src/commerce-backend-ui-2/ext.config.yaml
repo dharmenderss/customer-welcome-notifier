@@ -10,3 +10,20 @@ operations:
   view:
     - type: web
       impl: index.html
+
+runtimeManifest:
+  packages:
+    welcome-history:
+      license: Apache-2.0
+      actions:
+        history:
+          function: actions/history/index.ts
+          web: yes
+          runtime: nodejs:24
+          inputs:
+            LOG_LEVEL: $LOG_LEVEL
+            AIO_COMMERCE_API_BASE_URL: $AIO_COMMERCE_API_BASE_URL
+          annotations:
+            require-adobe-auth: true
+            include-ims-credentials: true
+            final: true

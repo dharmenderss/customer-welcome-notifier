@@ -50,6 +50,7 @@ runtimeManifest:
           annotations:
             final: true
             require-adobe-auth: true
+            include-ims-credentials: true
           limits:
             timeout: 600000
     welcome-notifier:
@@ -58,5 +59,8 @@ runtimeManifest:
           function: actions/notify-customer-welcome/index.ts
           web: "no"
           runtime: nodejs:24
+          inputs:
+            LOG_LEVEL: $LOG_LEVEL
           annotations:
             require-adobe-auth: false
+            include-ims-credentials: true
