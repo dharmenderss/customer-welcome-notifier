@@ -1,0 +1,26 @@
+{
+  "name": "customer-welcome-notifier",
+  "version": "1.1.0",
+  "private": true,
+  "dependencies": {
+    "@adobe/aio-commerce-lib-app": "^2.0.0",
+    "@adobe/aio-commerce-lib-config": "^1.10.0",
+    "@adobe/aio-commerce-sdk": "^2.1.1",
+    "@ljharb/tsconfig": "^0.2.3",
+    "ts-loader": "^9.6.2",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@tsconfig/bases": "^1.0.31"
+  },
+  "description": "Notifies an external, merchant-configurable welcome service with the customer's email and creation timestamp whenever a new customer account is created in Commerce.",
+  "scripts": {
+    "test": "node --experimental-strip-types --test src/commerce-extensibility-1/actions/notify-customer-welcome/index.test.mjs",
+    "typecheck:actions": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "npm run typecheck:actions",
+    "postinstall": "npx aio-commerce-lib-app hooks postinstall"
+  },
+  "imports": {
+    "#app.commerce.config": "./src/commerce-extensibility-1/.generated/app.commerce.config.js"
+  }
+}

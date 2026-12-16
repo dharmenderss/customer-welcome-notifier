@@ -1,0 +1,54 @@
+{
+  "businessConfig": {
+    "schema": [
+      {
+        "default": "https://aisenseapi.com/services/v1/webhook_capture",
+        "description": "Capture-session endpoint used to notify the welcome service.",
+        "label": "Welcome Service URL",
+        "name": "welcome_service_url",
+        "type": "url"
+      }
+    ]
+  },
+  "eventing": {
+    "commerce": [
+      {
+        "events": [
+          {
+            "description": "Notify the welcome service only for new customer accounts.",
+            "fields": [
+              {
+                "name": "id"
+              },
+              {
+                "name": "email"
+              },
+              {
+                "name": "created_at"
+              },
+              {
+                "name": "updated_at"
+              }
+            ],
+            "label": "Customer Saved",
+            "name": "observer.customer_save_commit_after",
+            "runtimeActions": [
+              "welcome-notifier/notify-customer-welcome"
+            ]
+          }
+        ],
+        "provider": {
+          "description": "Routes customer account saves to the welcome notifier.",
+          "label": "Customer Welcome Events"
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "description": "Notifies an external, merchant-configurable welcome service with the customer's email and creation timestamp whenever a new customer account is created in Commerce.",
+    "displayName": "Customer Welcome Notifier",
+    "id": "customer-welcome-notifier",
+    "upgradeMode": "manual",
+    "version": "1.1.0"
+  }
+}

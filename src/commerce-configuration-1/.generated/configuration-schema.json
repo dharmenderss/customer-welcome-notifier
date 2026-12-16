@@ -1,0 +1,9 @@
+[
+  {
+    "default": "https://aisenseapi.com/services/v1/webhook_capture",
+    "description": "Capture-session endpoint used to notify the welcome service.",
+    "label": "Welcome Service URL",
+    "name": "welcome_service_url",
+    "type": "url"
+  }
+]
