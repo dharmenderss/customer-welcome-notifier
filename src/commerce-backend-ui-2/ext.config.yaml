@@ -1,0 +1,31 @@
+web: web-src
+
+# The [pre-app-build, pre-app-dev, pre-app-run] hooks are auto-generated. Do not remove or manually edit.
+hooks:
+  # The full node:test suite runs once via the application test hook in app.config.yaml.
+  test: echo "unit tests run by the application test hook"
+  pre-app-build: EXTENSION=backend-ui/2 npx aio-commerce-lib-app hooks pre-app-build
+  pre-app-dev: EXTENSION=backend-ui/2 npx aio-commerce-lib-app hooks pre-app-dev
+  pre-app-run: EXTENSION=backend-ui/2 npx aio-commerce-lib-app hooks pre-app-run
+
+operations:
+  view:
+    - type: web
+      impl: index.html
+
+runtimeManifest:
+  packages:
+    welcome-history:
+      license: Apache-2.0
+      actions:
+        history:
+          function: actions/history/index.ts
+          web: yes
+          runtime: nodejs:24
+          inputs:
+            LOG_LEVEL: $LOG_LEVEL
+            AIO_COMMERCE_API_BASE_URL: $AIO_COMMERCE_API_BASE_URL
+          annotations:
+            require-adobe-auth: true
+            include-ims-credentials: true
+            final: true

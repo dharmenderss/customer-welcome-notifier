@@ -5,3 +5,4 @@ dist/
 .parcel-cache/
 coverage/
 *.log
+src/commerce-backend-ui-2/web-src/src/config.json

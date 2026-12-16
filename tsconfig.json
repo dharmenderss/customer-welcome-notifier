@@ -21,6 +21,7 @@
     "app.commerce.config.cts",
     "src/**/*.ts",
     "src/**/*.mts",
-    "src/**/*.cts"
+    "src/**/*.cts",
+    "scripts/**/*.ts"
   ]
 }

@@ -1,3 +1,14 @@
+application:
+  hooks:
+    test: npm test
+  runtimeManifest:
+    # Database Storage: region is fixed once; it must match DB_REGION in src/shared/welcome-store.ts.
+    database:
+      auto-provision: true
+      region: amer
+    # Required by the app.config.yaml schema when runtimeManifest is declared; actions live in extensions.
+    packages: {}
+
 extensions:
   # This extension is required for app management. Do not remove.
   commerce/extensibility/1:
@@ -6,3 +17,7 @@ extensions:
   # This extension is required for business configuration. Do not remove.
   commerce/configuration/1:
     $include: src/commerce-configuration-1/ext.config.yaml
+
+  # Admin UI SDK v2: customer-grid mass action that shows welcome delivery history.
+  commerce/backend-ui/2:
+    $include: src/commerce-backend-ui-2/ext.config.yaml

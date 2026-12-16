@@ -1,5 +1,7 @@
 # The [pre-app-build] hooks are auto-generated. Do not remove or manually edit.
 hooks:
+  # The full node:test suite runs once via the application test hook in app.config.yaml.
+  test: echo "unit tests run by the application test hook"
   pre-app-build: EXTENSION=configuration/1 npx aio-commerce-lib-app hooks pre-app-build
 
 operations:

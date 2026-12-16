@@ -5,7 +5,32 @@ export default defineConfig({
     id: "customer-welcome-notifier",
     displayName: "Customer Welcome Notifier",
     description: "Notifies an external, merchant-configurable welcome service with the customer's email and creation timestamp whenever a new customer account is created in Commerce.",
-    version: "1.1.0",
+    version: "1.2.0",
+  },
+  adminUi: {
+    customer: {
+      massActions: [
+        {
+          id: "welcome_history_view",
+          type: "view",
+          label: "View welcome delivery history",
+          title: "Welcome delivery history",
+          description: "Shows welcome-notification attempts for the selected customer (no PII).",
+          path: "#/welcome-history",
+          selectionLimit: 1,
+          aclProtected: true,
+        },
+      ],
+    },
+  },
+  installation: {
+    customInstallationSteps: [
+      {
+        name: "setup-welcome-history",
+        description: "Creates the welcome_delivery_history collection indexes in Database Storage (idempotent).",
+        script: "./scripts/setup-welcome-history.ts",
+      },
+    ],
   },
   businessConfig: {
     schema: [
