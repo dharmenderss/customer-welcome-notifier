@@ -104,6 +104,11 @@ jobs:
           AIO_PROJECT_WORKSPACE_ID: ${{ secrets.AIO_PROJECT_WORKSPACE_ID }}
           AIO_PROJECT_WORKSPACE_NAME: ${{ secrets.AIO_PROJECT_WORKSPACE_NAME }}
           AIO_PROJECT_WORKSPACE_DETAILS_SERVICES: ${{ secrets.AIO_PROJECT_WORKSPACE_DETAILS_SERVICES }}
+          # lib-app's post-app-deploy hook calls the installation action with project.org.ims_org_id and titles.
+          AIO_PROJECT_ORG_IMS__ORG__ID: ${{ secrets.IMSORGID }}
+          AIO_PROJECT_ORG_NAME: ${{ vars.AIO_PROJECT_ORG_NAME }}
+          AIO_PROJECT_TITLE: ${{ vars.AIO_PROJECT_TITLE }}
+          AIO_PROJECT_WORKSPACE_TITLE: ${{ vars.AIO_PROJECT_WORKSPACE_TITLE }}
           LOG_LEVEL: ${{ vars.LOG_LEVEL }}
           AIO_COMMERCE_API_BASE_URL: ${{ vars.AIO_COMMERCE_API_BASE_URL }}
           AIO_COMMERCE_CONFIG_ENCRYPTION_KEY: ${{ secrets.AIO_COMMERCE_CONFIG_ENCRYPTION_KEY }}

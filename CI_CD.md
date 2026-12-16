@@ -44,7 +44,8 @@ Secret names (exactly as referenced): `CLIENTID`, `CLIENTSECRET`, `TECHNICALACCI
 `IMSORGID`, `SCOPES`, `AIO_RUNTIME_NAMESPACE`, `AIO_RUNTIME_AUTH`, `AIO_PROJECT_ID`, `AIO_PROJECT_NAME`,
 `AIO_PROJECT_ORG_ID`, `AIO_PROJECT_WORKSPACE_ID`, `AIO_PROJECT_WORKSPACE_NAME`,
 `AIO_PROJECT_WORKSPACE_DETAILS_SERVICES`, `AIO_COMMERCE_CONFIG_ENCRYPTION_KEY`.
-Variables: `LOG_LEVEL`, `AIO_COMMERCE_API_BASE_URL`.
+Variables: `LOG_LEVEL`, `AIO_COMMERCE_API_BASE_URL`, `AIO_PROJECT_TITLE`, `AIO_PROJECT_ORG_NAME`,
+`AIO_PROJECT_WORKSPACE_TITLE` (read by lib-app's post-app-deploy hook, with `IMSORGID` as `AIO_PROJECT_ORG_IMS__ORG__ID`).
 
 Values are entered directly in GitHub Settings by the credential owner — never in prompts, issues, PRs or logs.
 `AIO_PROJECT_WORKSPACE_DETAILS_SERVICES` must come from a `workspace.json` downloaded **after** App Builder Data
