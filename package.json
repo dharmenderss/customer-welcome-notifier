@@ -26,7 +26,7 @@
   },
   "description": "Notifies an external, merchant-configurable welcome service with the customer's email and creation timestamp whenever a new customer account is created in Commerce.",
   "scripts": {
-    "test": "node --experimental-strip-types --test src/commerce-extensibility-1/actions/notify-customer-welcome/index.test.mjs",
+    "test": "node --experimental-strip-types --test \"src/**/*.test.mjs\"",
     "typecheck:actions": "tsc --noEmit -p tsconfig.json",
     "typecheck": "npm run typecheck:actions && npm run typecheck:web-src",
     "postinstall": "npx aio-commerce-lib-app hooks postinstall",
