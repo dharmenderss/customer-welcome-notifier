@@ -1,6 +1,6 @@
 {
   "name": "customer-welcome-notifier",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "dependencies": {
     "@adobe/aio-commerce-lib-app": "^2.0.0",
