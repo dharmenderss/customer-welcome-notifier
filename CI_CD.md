@@ -57,6 +57,11 @@ Services and I/O Management API were added. Delete local credential exports afte
 | `stage` / `stage-deploy` | Dharmender Sharma | 2026-12-16 | 2027-03-16 (90 days) | Developer Console → Stage → OAuth S2S → rotate client secret; update both environments; re-run Stage deploy |
 | `production` | (release owner) | — | — | — |
 
+## Extension point publishing
+Stage deploys **publish** extension points (Adobe's scaffold used `noPublish: true`). Without it the
+`commerce/backend-ui/2` point never reaches App Registry and the Admin UI SDK logs
+"could not resolve app-config URL from App Registry" — the mass action never appears.
+
 ## Stage verification (after every Stage deploy)
 1. Commerce Admin → Apps → App Management: reinstall if `app.commerce.config.ts` changed.
 2. Register a synthetic customer; recover the capture via `https://aisenseapi.com/services/v1/webhook_capture/<capture_id>`.

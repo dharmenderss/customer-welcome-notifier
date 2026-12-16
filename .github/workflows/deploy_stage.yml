@@ -140,8 +140,9 @@ jobs:
         uses: adobe/aio-apps-action@6d7fdea67de9ef5ee3bf4c730aeaa5eaa7e2c533 # 4.1.0
         with:
           os: ubuntu-latest
+          # Publish so App Registry lists every extension point for the Stage workspace; Admin UI SDK v2
+          # resolves the backend-ui/2 app-config URL from it (noPublish left the mass action unregistered).
           command: deploy
-          noPublish: true
       - name: Release evidence
         env:
           SHA: ${{ needs.validate.outputs.sha }}
