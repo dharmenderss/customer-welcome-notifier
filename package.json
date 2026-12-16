@@ -3,24 +3,51 @@
   "version": "1.2.0",
   "private": true,
   "dependencies": {
+    "@adobe/aio-commerce-lib-admin-ui": "^1.1.0",
     "@adobe/aio-commerce-lib-app": "^2.0.0",
     "@adobe/aio-commerce-lib-config": "^1.10.0",
     "@adobe/aio-commerce-sdk": "^2.1.1",
     "@ljharb/tsconfig": "^0.2.3",
+    "@react-spectrum/s2": "^1.5.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
     "ts-loader": "^9.6.2",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@tsconfig/bases": "^1.0.31"
+    "@babel/core": "^7.29.7",
+    "@babel/preset-react": "^7.29.7",
+    "@tsconfig/bases": "^1.0.31",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3"
   },
   "description": "Notifies an external, merchant-configurable welcome service with the customer's email and creation timestamp whenever a new customer account is created in Commerce.",
   "scripts": {
     "test": "node --experimental-strip-types --test src/commerce-extensibility-1/actions/notify-customer-welcome/index.test.mjs",
     "typecheck:actions": "tsc --noEmit -p tsconfig.json",
-    "typecheck": "npm run typecheck:actions",
-    "postinstall": "npx aio-commerce-lib-app hooks postinstall"
+    "typecheck": "npm run typecheck:actions && npm run typecheck:web-src",
+    "postinstall": "npx aio-commerce-lib-app hooks postinstall",
+    "typecheck:web-src": "tsc --noEmit -p src/commerce-backend-ui-2/web-src/tsconfig.json"
   },
   "imports": {
-    "#app.commerce.config": "./src/commerce-extensibility-1/.generated/app.commerce.config.js"
+    "#app.commerce.config": "./src/commerce-extensibility-1/.generated/app.commerce.config.js",
+    "#web/*": "./src/commerce-backend-ui-2/web-src/src/*"
+  },
+  "@parcel/bundler-default": {
+    "manualSharedBundles": [
+      {
+        "assets": [
+          "**/@react-spectrum/s2/**",
+          "src/commerce-backend-ui-2/web-src/*.{js,jsx,ts,tsx}"
+        ],
+        "name": "s2-styles",
+        "types": [
+          "css"
+        ]
+      }
+    ]
+  },
+  "@parcel/resolver-default": {
+    "packageExports": true
   }
 }

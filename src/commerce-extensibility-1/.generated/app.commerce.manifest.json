@@ -1,4 +1,20 @@
 {
+  "adminUi": {
+    "customer": {
+      "massActions": [
+        {
+          "aclProtected": true,
+          "description": "Shows welcome-notification attempts for the selected customer (no PII).",
+          "id": "welcome_history_view",
+          "label": "View welcome delivery history",
+          "path": "#/welcome-history",
+          "selectionLimit": 1,
+          "title": "Welcome delivery history",
+          "type": "view"
+        }
+      ]
+    }
+  },
   "businessConfig": {
     "schema": [
       {
@@ -44,11 +60,20 @@
       }
     ]
   },
+  "installation": {
+    "customInstallationSteps": [
+      {
+        "description": "Creates the welcome_delivery_history collection indexes in Database Storage (idempotent).",
+        "name": "setup-welcome-history",
+        "script": "./scripts/setup-welcome-history.ts"
+      }
+    ]
+  },
   "metadata": {
     "description": "Notifies an external, merchant-configurable welcome service with the customer's email and creation timestamp whenever a new customer account is created in Commerce.",
     "displayName": "Customer Welcome Notifier",
     "id": "customer-welcome-notifier",
     "upgradeMode": "manual",
-    "version": "1.1.0"
+    "version": "1.2.0"
   }
 }
